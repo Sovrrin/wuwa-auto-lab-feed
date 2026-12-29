@@ -3,7 +3,7 @@
   "lab": true,
   "complete": false,
   "version": "4.0",
-  "t": 1798528509471,
+  "t": 1798531621582,
   "raw": {
     "banners": [
       {
@@ -14,6 +14,15 @@
         "color": "#91C4DE",
         "description": "Dates from current official notice.",
         "evidence": "official_text_time",
+        "pair": {
+          "character": "Mornye",
+          "method": "official_alternating_notice",
+          "article_ids": [
+            "6027"
+          ],
+          "role": "resonator",
+          "partner": "Starfield Calibrator"
+        },
         "banner": {
           "group": 1
         }
@@ -38,8 +47,17 @@
         "color": "#9EACC4",
         "description": "Dates from current official notice.",
         "evidence": "official_text_time",
+        "pair": {
+          "character": "Aemeath",
+          "method": "official_alternating_notice",
+          "article_ids": [
+            "6027"
+          ],
+          "role": "weapon",
+          "partner": "Take Flight in Spring"
+        },
         "banner": {
-          "group": 2
+          "group": 6
         }
       },
       {
@@ -50,6 +68,15 @@
         "color": "#D58099",
         "description": "Dates from current official notice.",
         "evidence": "official_text_time",
+        "pair": {
+          "character": "Anna",
+          "method": "official_alternating_notice",
+          "article_ids": [
+            "6027"
+          ],
+          "role": "resonator",
+          "partner": "Nightmare's Desire"
+        },
         "banner": {
           "group": 3
         }
@@ -62,6 +89,15 @@
         "color": "#7B9CE6",
         "description": "Dates from current official notice.",
         "evidence": "official_text_time",
+        "pair": {
+          "character": "Anna",
+          "method": "official_alternating_notice",
+          "article_ids": [
+            "6027"
+          ],
+          "role": "weapon",
+          "partner": "Night Drowned in Crimson"
+        },
         "banner": {
           "group": 4
         }
@@ -110,8 +146,17 @@
         "color": "#69B8A4",
         "description": "Dates from current official notice.",
         "evidence": "official_text_time",
+        "pair": {
+          "character": "Mornye",
+          "method": "official_alternating_notice",
+          "article_ids": [
+            "6027"
+          ],
+          "role": "weapon",
+          "partner": "Distant May the Starlights Be"
+        },
         "banner": {
-          "group": 5
+          "group": 2
         }
       },
       {
@@ -122,8 +167,17 @@
         "color": "#EE9673",
         "description": "Dates from current official notice.",
         "evidence": "official_text_time",
+        "pair": {
+          "character": "Aemeath",
+          "method": "official_alternating_notice",
+          "article_ids": [
+            "6027"
+          ],
+          "role": "resonator",
+          "partner": "Everbright Polestar"
+        },
         "banner": {
-          "group": 6
+          "group": 5
         }
       },
       {
@@ -135,7 +189,7 @@
         "description": "Dates and title from the official poster (candidate).",
         "evidence": "poster_time_candidate",
         "banner": {
-          "group": 1
+          "group": 3
         }
       },
       {
@@ -146,8 +200,17 @@
         "color": "#D58099",
         "description": "Dates and title from the official poster (candidate).",
         "evidence": "poster_time_candidate",
+        "pair": {
+          "character": "Denia",
+          "method": "official_alternating_notice",
+          "article_ids": [
+            "5318"
+          ],
+          "role": "resonator",
+          "partner": "Forged Dwarf Star"
+        },
         "banner": {
-          "group": 2
+          "group": 1
         }
       },
       {
@@ -158,8 +221,17 @@
         "color": "#69B8A4",
         "description": "Dates and title from the official poster (candidate).",
         "evidence": "poster_time_candidate",
+        "pair": {
+          "character": "Denia",
+          "method": "official_alternating_notice",
+          "article_ids": [
+            "5318"
+          ],
+          "role": "weapon",
+          "partner": "False Promise for Tomorrow"
+        },
         "banner": {
-          "group": 3
+          "group": 2
         }
       },
       {
