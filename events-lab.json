@@ -1,0 +1,299 @@
+{
+  "schema": "wuwa-auto-lab/1",
+  "lab": true,
+  "complete": false,
+  "version": "4.0",
+  "t": 1798528509471,
+  "raw": {
+    "banners": [
+      {
+        "name": "Distant May the Starlights Be — Mornye",
+        "startDate": "2026-12-22 11:00",
+        "endDate": "2027-01-14 09:59",
+        "isCstStart": true,
+        "color": "#91C4DE",
+        "description": "Dates from current official notice.",
+        "evidence": "official_text_time"
+      },
+      {
+        "name": "Dreaming Upon the Moon — Lucy",
+        "startDate": "2026-12-22 11:00",
+        "endDate": "2027-02-01 11:59",
+        "isCstStart": true,
+        "color": "#69B8A4",
+        "description": "Dates and title from the official poster (candidate).",
+        "evidence": "poster_time_candidate"
+      },
+      {
+        "name": "Everbright Polestar — Weapon",
+        "startDate": "2026-12-22 11:00",
+        "endDate": "2027-01-14 09:59",
+        "isCstStart": true,
+        "color": "#9EACC4",
+        "description": "Dates from current official notice.",
+        "evidence": "official_text_time"
+      },
+      {
+        "name": "Night Drowned in Crimson — Anna",
+        "startDate": "2026-12-22 11:00",
+        "endDate": "2027-01-14 09:59",
+        "isCstStart": true,
+        "color": "#D58099",
+        "description": "Dates from current official notice.",
+        "evidence": "official_text_time"
+      },
+      {
+        "name": "Nightmare's Desire — Weapon",
+        "startDate": "2026-12-22 11:00",
+        "endDate": "2027-01-14 09:59",
+        "isCstStart": true,
+        "color": "#7B9CE6",
+        "description": "Dates from current official notice.",
+        "evidence": "official_text_time"
+      },
+      {
+        "name": "Rekindled Embers of Rage — Rebecca",
+        "startDate": "2026-12-22 11:00",
+        "endDate": "2027-02-01 11:59",
+        "isCstStart": true,
+        "color": "#D3B765",
+        "description": "Dates and title from the official poster (candidate).",
+        "evidence": "poster_time_candidate"
+      },
+      {
+        "name": "Skull Thrasher — Weapon",
+        "startDate": "2026-12-22 11:00",
+        "endDate": "2027-02-01 11:59",
+        "isCstStart": true,
+        "color": "#7B9CE6",
+        "description": "Dates and title from the official poster (candidate).",
+        "evidence": "poster_time_candidate"
+      },
+      {
+        "name": "Spectral Trigger — Weapon",
+        "startDate": "2026-12-22 11:00",
+        "endDate": "2027-02-01 11:59",
+        "isCstStart": true,
+        "color": "#D58099",
+        "description": "Dates and title from the official poster (candidate).",
+        "evidence": "poster_time_candidate"
+      },
+      {
+        "name": "Starfield Calibrator — Weapon",
+        "startDate": "2026-12-22 11:00",
+        "endDate": "2027-01-14 09:59",
+        "isCstStart": true,
+        "color": "#69B8A4",
+        "description": "Dates from current official notice.",
+        "evidence": "official_text_time"
+      },
+      {
+        "name": "Take Flight in Spring — Aemeath",
+        "startDate": "2026-12-22 11:00",
+        "endDate": "2027-01-14 09:59",
+        "isCstStart": true,
+        "color": "#EE9673",
+        "description": "Dates from current official notice.",
+        "evidence": "official_text_time"
+      },
+      {
+        "name": "Aubade of Sands and Tears — Lucielle",
+        "startDate": "2027-01-14 10:00",
+        "endDate": "2027-02-01 11:59",
+        "isCstStart": false,
+        "color": "#B881D4",
+        "description": "Dates and title from the official poster (candidate).",
+        "evidence": "poster_time_candidate"
+      },
+      {
+        "name": "False Promise for Tomorrow — Denia",
+        "startDate": "2027-01-14 10:00",
+        "endDate": "2027-02-01 11:59",
+        "isCstStart": false,
+        "color": "#D58099",
+        "description": "Dates and title from the official poster (candidate).",
+        "evidence": "poster_time_candidate"
+      },
+      {
+        "name": "Forged Dwarf Star — Weapon",
+        "startDate": "2027-01-14 10:00",
+        "endDate": "2027-02-01 11:59",
+        "isCstStart": false,
+        "color": "#69B8A4",
+        "description": "Dates and title from the official poster (candidate).",
+        "evidence": "poster_time_candidate"
+      },
+      {
+        "name": "Glint of Clouds — Weapon",
+        "startDate": "2027-01-14 10:00",
+        "endDate": "2027-02-01 11:59",
+        "isCstStart": false,
+        "color": "#D3B765",
+        "description": "Dates and title from the official poster (candidate).",
+        "evidence": "poster_time_candidate"
+      },
+      {
+        "name": "Meow — Weapon",
+        "startDate": "2027-01-14 10:00",
+        "endDate": "2027-02-01 11:59",
+        "isCstStart": false,
+        "color": "#69B8A4",
+        "description": "Dates and title from the official poster (candidate).",
+        "evidence": "poster_time_candidate"
+      },
+      {
+        "name": "Wind of Transcendence — Qingxiao",
+        "startDate": "2027-01-14 10:00",
+        "endDate": "2027-02-01 11:59",
+        "isCstStart": false,
+        "color": "#7B9CE6",
+        "description": "Dates and title from the official poster (candidate).",
+        "evidence": "poster_time_candidate"
+      }
+    ],
+    "activities": [
+      {
+        "name": "Behold, New Federation's Tomorrow!",
+        "startDate": "2026-12-22 11:00",
+        "endDate": "2027-02-01 03:59",
+        "isCstStart": true,
+        "color": "#B881D4",
+        "description": "Dates and title from the official poster (candidate).",
+        "evidence": "poster_time_candidate"
+      },
+      {
+        "name": "Gifts of Wilderness",
+        "startDate": "2026-12-22 11:00",
+        "endDate": "2027-02-01 03:59",
+        "isCstStart": true,
+        "color": "#D3B765",
+        "description": "Dates from current official notice.",
+        "evidence": "official_text_time"
+      },
+      {
+        "name": "New Federation: An Invitation",
+        "startDate": "2026-12-22 11:00",
+        "endDate": "2027-02-01 11:59",
+        "isCstStart": true,
+        "color": "#7B9CE6",
+        "description": "Dates and title from the official poster (candidate).",
+        "evidence": "poster_time_candidate"
+      },
+      {
+        "name": "Pioneer Podcast",
+        "startDate": "2026-12-22 11:00",
+        "endDate": "2027-02-01 03:59",
+        "isCstStart": true,
+        "color": "#7B9CE6",
+        "description": "Dates and title from the official poster (candidate).",
+        "evidence": "poster_time_candidate"
+      },
+      {
+        "name": "Square Up: Game of Fate",
+        "startDate": "2026-12-22 11:00",
+        "endDate": "2027-02-01 11:59",
+        "isCstStart": true,
+        "color": "#91C4DE",
+        "description": "Dates from current official notice.",
+        "evidence": "official_text_time"
+      },
+      {
+        "name": "Sweetdream Tuning",
+        "startDate": "2026-12-22 11:00",
+        "endDate": "2027-02-01 11:59",
+        "isCstStart": true,
+        "color": "#D58099",
+        "description": "Dates and title from the official poster (candidate).",
+        "evidence": "poster_time_candidate"
+      },
+      {
+        "name": "Traces of the Past",
+        "startDate": "2026-12-31 04:00",
+        "endDate": "2027-01-14 03:59",
+        "isCstStart": false,
+        "color": "#D58099",
+        "description": "Dates from current official notice.",
+        "evidence": "official_text_time"
+      },
+      {
+        "name": "Bountiful Crescendo",
+        "startDate": "2027-01-07 04:00",
+        "endDate": "2027-01-14 03:59",
+        "isCstStart": false,
+        "color": "#EE9673",
+        "description": "Dates and title from the official poster (candidate).",
+        "evidence": "poster_time_candidate"
+      },
+      {
+        "name": "Dream in the Shell",
+        "startDate": "2027-01-14 10:00",
+        "endDate": "2027-02-01 03:59",
+        "isCstStart": false,
+        "color": "#D58099",
+        "description": "Dates from current official notice.",
+        "evidence": "official_text_time"
+      },
+      {
+        "name": "Sync Simulation",
+        "startDate": "2027-01-14 10:00",
+        "endDate": "2027-02-01 03:59",
+        "isCstStart": false,
+        "color": "#91C4DE",
+        "description": "Dates from current official notice.",
+        "evidence": "official_text_time"
+      },
+      {
+        "name": "Beyond the Waves: Sierra Buffalo",
+        "startDate": "2027-01-21 04:00",
+        "endDate": "2027-02-01 03:59",
+        "isCstStart": false,
+        "color": "#D3B765",
+        "description": "Dates from current official notice.",
+        "evidence": "official_text_time"
+      },
+      {
+        "name": "Chord Cleansing",
+        "startDate": "2027-01-25 04:00",
+        "endDate": "2027-02-01 03:59",
+        "isCstStart": false,
+        "color": "#B881D4",
+        "description": "Dates and title from the official poster (candidate).",
+        "evidence": "poster_time_candidate"
+      }
+    ]
+  },
+  "unclocked": [
+    {
+      "name": "Tower of Adversity: Hazard Revisited",
+      "startDay": "2026-12-07",
+      "endDay": "2027-01-04",
+      "reason": "Official calendar days only; exact reset clock not verified."
+    },
+    {
+      "name": "Whimpering Wastes",
+      "startDay": "2026-12-21",
+      "endDay": "2027-01-18",
+      "reason": "Official calendar days only; exact reset clock not verified."
+    },
+    {
+      "name": "Endstate Matrix",
+      "startDate": "2026-12-29 04:00",
+      "reason": "before Version 4.1 maintenance"
+    },
+    {
+      "name": "Tower of Adversity: Hazard Revisited",
+      "startDay": "2027-01-04",
+      "endDay": "2027-02-01",
+      "reason": "Official calendar days only; exact reset clock not verified."
+    },
+    {
+      "name": "Whimpering Wastes",
+      "startDay": "2027-01-18",
+      "endDay": "2027-02-15",
+      "reason": "Official calendar days only; exact reset clock not verified."
+    }
+  ],
+  "tentativeCount": 0,
+  "timedCount": 28,
+  "notes": "Experimental data; not approved for production countdowns. Unclocked entries are excluded from timer lanes."
+}
