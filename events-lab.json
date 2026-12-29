@@ -13,7 +13,10 @@
         "isCstStart": true,
         "color": "#91C4DE",
         "description": "Dates from current official notice.",
-        "evidence": "official_text_time"
+        "evidence": "official_text_time",
+        "banner": {
+          "group": 1
+        }
       },
       {
         "name": "Dreaming Upon the Moon — Lucy",
@@ -22,7 +25,10 @@
         "isCstStart": true,
         "color": "#69B8A4",
         "description": "Dates and title from the official poster (candidate).",
-        "evidence": "poster_time_candidate"
+        "evidence": "poster_time_candidate",
+        "banner": {
+          "group": 7
+        }
       },
       {
         "name": "Everbright Polestar — Weapon",
@@ -31,7 +37,10 @@
         "isCstStart": true,
         "color": "#9EACC4",
         "description": "Dates from current official notice.",
-        "evidence": "official_text_time"
+        "evidence": "official_text_time",
+        "banner": {
+          "group": 2
+        }
       },
       {
         "name": "Night Drowned in Crimson — Anna",
@@ -40,7 +49,10 @@
         "isCstStart": true,
         "color": "#D58099",
         "description": "Dates from current official notice.",
-        "evidence": "official_text_time"
+        "evidence": "official_text_time",
+        "banner": {
+          "group": 3
+        }
       },
       {
         "name": "Nightmare's Desire — Weapon",
@@ -49,7 +61,10 @@
         "isCstStart": true,
         "color": "#7B9CE6",
         "description": "Dates from current official notice.",
-        "evidence": "official_text_time"
+        "evidence": "official_text_time",
+        "banner": {
+          "group": 4
+        }
       },
       {
         "name": "Rekindled Embers of Rage — Rebecca",
@@ -58,7 +73,10 @@
         "isCstStart": true,
         "color": "#D3B765",
         "description": "Dates and title from the official poster (candidate).",
-        "evidence": "poster_time_candidate"
+        "evidence": "poster_time_candidate",
+        "banner": {
+          "group": 8
+        }
       },
       {
         "name": "Skull Thrasher — Weapon",
@@ -67,7 +85,10 @@
         "isCstStart": true,
         "color": "#7B9CE6",
         "description": "Dates and title from the official poster (candidate).",
-        "evidence": "poster_time_candidate"
+        "evidence": "poster_time_candidate",
+        "banner": {
+          "group": 9
+        }
       },
       {
         "name": "Spectral Trigger — Weapon",
@@ -76,7 +97,10 @@
         "isCstStart": true,
         "color": "#D58099",
         "description": "Dates and title from the official poster (candidate).",
-        "evidence": "poster_time_candidate"
+        "evidence": "poster_time_candidate",
+        "banner": {
+          "group": 10
+        }
       },
       {
         "name": "Starfield Calibrator — Weapon",
@@ -85,7 +109,10 @@
         "isCstStart": true,
         "color": "#69B8A4",
         "description": "Dates from current official notice.",
-        "evidence": "official_text_time"
+        "evidence": "official_text_time",
+        "banner": {
+          "group": 5
+        }
       },
       {
         "name": "Take Flight in Spring — Aemeath",
@@ -94,7 +121,10 @@
         "isCstStart": true,
         "color": "#EE9673",
         "description": "Dates from current official notice.",
-        "evidence": "official_text_time"
+        "evidence": "official_text_time",
+        "banner": {
+          "group": 6
+        }
       },
       {
         "name": "Aubade of Sands and Tears — Lucielle",
@@ -103,7 +133,10 @@
         "isCstStart": false,
         "color": "#B881D4",
         "description": "Dates and title from the official poster (candidate).",
-        "evidence": "poster_time_candidate"
+        "evidence": "poster_time_candidate",
+        "banner": {
+          "group": 1
+        }
       },
       {
         "name": "False Promise for Tomorrow — Denia",
@@ -112,7 +145,10 @@
         "isCstStart": false,
         "color": "#D58099",
         "description": "Dates and title from the official poster (candidate).",
-        "evidence": "poster_time_candidate"
+        "evidence": "poster_time_candidate",
+        "banner": {
+          "group": 2
+        }
       },
       {
         "name": "Forged Dwarf Star — Weapon",
@@ -121,7 +157,10 @@
         "isCstStart": false,
         "color": "#69B8A4",
         "description": "Dates and title from the official poster (candidate).",
-        "evidence": "poster_time_candidate"
+        "evidence": "poster_time_candidate",
+        "banner": {
+          "group": 3
+        }
       },
       {
         "name": "Glint of Clouds — Weapon",
@@ -130,7 +169,10 @@
         "isCstStart": false,
         "color": "#D3B765",
         "description": "Dates and title from the official poster (candidate).",
-        "evidence": "poster_time_candidate"
+        "evidence": "poster_time_candidate",
+        "banner": {
+          "group": 4
+        }
       },
       {
         "name": "Meow — Weapon",
@@ -139,7 +181,10 @@
         "isCstStart": false,
         "color": "#69B8A4",
         "description": "Dates and title from the official poster (candidate).",
-        "evidence": "poster_time_candidate"
+        "evidence": "poster_time_candidate",
+        "banner": {
+          "group": 5
+        }
       },
       {
         "name": "Wind of Transcendence — Qingxiao",
@@ -148,7 +193,10 @@
         "isCstStart": false,
         "color": "#7B9CE6",
         "description": "Dates and title from the official poster (candidate).",
-        "evidence": "poster_time_candidate"
+        "evidence": "poster_time_candidate",
+        "banner": {
+          "group": 6
+        }
       }
     ],
     "activities": [
@@ -159,7 +207,8 @@
         "isCstStart": true,
         "color": "#B881D4",
         "description": "Dates and title from the official poster (candidate).",
-        "evidence": "poster_time_candidate"
+        "evidence": "poster_time_candidate",
+        "group": 1
       },
       {
         "name": "Gifts of Wilderness",
@@ -168,7 +217,8 @@
         "isCstStart": true,
         "color": "#D3B765",
         "description": "Dates from current official notice.",
-        "evidence": "official_text_time"
+        "evidence": "official_text_time",
+        "group": 2
       },
       {
         "name": "New Federation: An Invitation",
@@ -177,7 +227,8 @@
         "isCstStart": true,
         "color": "#7B9CE6",
         "description": "Dates and title from the official poster (candidate).",
-        "evidence": "poster_time_candidate"
+        "evidence": "poster_time_candidate",
+        "group": 4
       },
       {
         "name": "Pioneer Podcast",
@@ -186,7 +237,8 @@
         "isCstStart": true,
         "color": "#7B9CE6",
         "description": "Dates and title from the official poster (candidate).",
-        "evidence": "poster_time_candidate"
+        "evidence": "poster_time_candidate",
+        "group": 3
       },
       {
         "name": "Square Up: Game of Fate",
@@ -195,7 +247,8 @@
         "isCstStart": true,
         "color": "#91C4DE",
         "description": "Dates from current official notice.",
-        "evidence": "official_text_time"
+        "evidence": "official_text_time",
+        "group": 5
       },
       {
         "name": "Sweetdream Tuning",
@@ -204,7 +257,8 @@
         "isCstStart": true,
         "color": "#D58099",
         "description": "Dates and title from the official poster (candidate).",
-        "evidence": "poster_time_candidate"
+        "evidence": "poster_time_candidate",
+        "group": 6
       },
       {
         "name": "Traces of the Past",
@@ -213,7 +267,8 @@
         "isCstStart": false,
         "color": "#D58099",
         "description": "Dates from current official notice.",
-        "evidence": "official_text_time"
+        "evidence": "official_text_time",
+        "group": 7
       },
       {
         "name": "Bountiful Crescendo",
@@ -222,7 +277,8 @@
         "isCstStart": false,
         "color": "#EE9673",
         "description": "Dates and title from the official poster (candidate).",
-        "evidence": "poster_time_candidate"
+        "evidence": "poster_time_candidate",
+        "group": 8
       },
       {
         "name": "Dream in the Shell",
@@ -231,7 +287,8 @@
         "isCstStart": false,
         "color": "#D58099",
         "description": "Dates from current official notice.",
-        "evidence": "official_text_time"
+        "evidence": "official_text_time",
+        "group": 7
       },
       {
         "name": "Sync Simulation",
@@ -240,7 +297,8 @@
         "isCstStart": false,
         "color": "#91C4DE",
         "description": "Dates from current official notice.",
-        "evidence": "official_text_time"
+        "evidence": "official_text_time",
+        "group": 8
       },
       {
         "name": "Beyond the Waves: Sierra Buffalo",
@@ -249,7 +307,8 @@
         "isCstStart": false,
         "color": "#D3B765",
         "description": "Dates from current official notice.",
-        "evidence": "official_text_time"
+        "evidence": "official_text_time",
+        "group": 9
       },
       {
         "name": "Chord Cleansing",
@@ -258,7 +317,8 @@
         "isCstStart": false,
         "color": "#B881D4",
         "description": "Dates and title from the official poster (candidate).",
-        "evidence": "poster_time_candidate"
+        "evidence": "poster_time_candidate",
+        "group": 10
       }
     ]
   },
