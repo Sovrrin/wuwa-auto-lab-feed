@@ -19,3 +19,16 @@ class ExportTests(unittest.TestCase):
     def test_duplicate_rejected(self):
         d=self.base();d["reconciled"]["rows"].append(d["reconciled"]["rows"][0])
         with self.assertRaises(ValueError):make_preview(d)
+
+    def test_paired_rows_are_adjacent_and_input_names_stable(self):
+        d=self.base()
+        a,b,c=d["reconciled"]["rows"]
+        b["pair"]={"character":"Character","partner":"Bright Star","role":"resonator","method":"official_alternating_notice","article_ids":["1"]}
+        w={**b,"name":"Bright Star","featured":"Bright Star","banner_type":"weapon","pair":dict(b["pair"],partner="Example",role="weapon")}
+        d["reconciled"]["rows"].append(w)
+        p=make_preview(d)
+        r,q=p["raw"]["banners"]
+        self.assertEqual(r["name"],"Example — Character")
+        self.assertEqual(q["name"],"Bright Star — Weapon")
+        self.assertEqual(q["banner"]["group"],r["banner"]["group"]+1)
+        self.assertEqual(q["pair"]["character"],"Character")

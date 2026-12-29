@@ -19,16 +19,37 @@ def minute(s):
 def lane_pack(rows,banner):
     offsets=(-5,1,8)
     ends=[]
+    units=[]
+    used=set()
     for e in sorted(rows,key=lambda r:(r["startDate"],r["endDate"],r["name"])):
+        if id(e) in used:continue
+        unit=[e]
+        if banner and e.get("pair"):
+            p=e["pair"]
+            partners=[v for v in rows if v is not e and id(v) not in used
+                and v.get("pair",{}).get("character")==p["character"]
+                and v.get("pair",{}).get("role")!=p["role"]
+                and all(v[k]==e[k] for k in ("startDate","endDate","isCstStart"))]
+            if len(partners)==1:
+                unit=sorted([e,partners[0]],key=lambda v:0 if v["pair"]["role"]=="resonator" else 1)
+        used.update(map(id,unit));units.append(unit)
+    units.sort(key=lambda u:(u[0]["startDate"],u[0]["endDate"],0 if len(u)==2 else 1,u[0]["name"]))
+    for unit in units:
+        e=unit[0]
         s=minute(e["startDate"]).replace(tzinfo=timezone.utc).timestamp()
         t=minute(e["endDate"]).replace(tzinfo=timezone.utc).timestamp()+60
         starts=[s-3600*(8 if e["isCstStart"] else zone) for zone in offsets]
         stops=[t-3600*zone for zone in offsets]
-        slot=next((i for i,old in enumerate(ends) if all(a<=b for a,b in zip(old,starts))),len(ends))
-        if slot==len(ends):ends.append(stops)
-        else:ends[slot]=stops
-        if banner:e["banner"]={"group":slot+1}
-        else:e["group"]=slot+1
+        # Place paired banners together in adjacent lanes, only when they
+        # fit for every server offset. Unpaired banners retain normal packing.
+        slot=next(i for i in range(len(ends)+1) if all(
+            j>=len(ends) or all(a<=b for a,b in zip(ends[j],starts))
+            for j in range(i,i+len(unit))))
+        while len(ends)<slot+len(unit):ends.append([float("-inf")]*len(offsets))
+        for j,v in enumerate(unit,slot):
+            ends[j]=stops
+            if banner:v["banner"]={"group":j+1}
+            else:v["group"]=j+1
 
 def make_preview(report):
     if report.get("status")!="CANDIDATES_ONLY" or report.get("publication_allowed") is not False or report.get("reconciled",{}).get("completeness_proven") is not False:
@@ -73,6 +94,10 @@ def make_preview(report):
               "Tentative poster match; do not rely on this countdown.")
         ent={"name":label,"startDate":r["start"],"endDate":r["end"],"isCstStart":r["global_start"],
              "color":color_for(name),"description":desc,"evidence":confidence}
+        if kind=="banners" and r.get("pair"):
+            # Stable event identity/name and timestamps remain unchanged.
+            # Display clients can opt into the conservative pairing metadata.
+            ent["pair"]=r["pair"]
         raw[kind].append(ent)
     if not raw["banners"] or not raw["activities"]:raise ValueError("Missing entire event category")
     lane_pack(raw["banners"],True);lane_pack(raw["activities"],False)

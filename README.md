@@ -7,3 +7,15 @@
 The workflow reads permitted public sources once daily (and on demand), runs regression tests, builds a new candidate, and updates only `events-lab.json` if the guarded rules pass. If current retrieval fails, a recurring calendar cannot be read, dates conflict, banner identities are uncertain, or same-version coverage regresses, the existing file is retained instead. A new version may be held if its poster format cannot be validated. A successful run is not proof that every future event is covered. The initial 4.0 live run identified all 33 benchmark items, 28 with minute-level time windows, four with day-only evidence, and one with a partial deadline; the independent reproduction is still limited to one current version.
 
 The updater code here is original experimental software; historical benchmark files and the user's widget source are kept separate. Kuro Games owns its game material; the project is unofficial and is not affiliated with Kuro Games.
+
+### Optional automatic banner pairing
+
+Combined official phase announcements can establish an ordered character/weapon
+association when every 5-star section is recognised, alternating between a
+resonator and its weapon, and the identities are unique. The reconciler also
+requires the two **current** banner windows to match, and declines ambiguous
+historical associations. This adds optional pair metadata and allows adjacent
+lanes without modifying existing event names or dates. Older widgets ignore
+the metadata; newer ones can use it to add the character label. Unpaired
+weapons remain present as ordinary weapon banners. This method does not claim
+all possible pairings are known, and never reuses historical timings.

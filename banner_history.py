@@ -36,6 +36,17 @@ def identities(article_id,title,html):
             if key(name)=="absolute pulsation":name=featured
             if key(name)!=key(featured):continue
         records.append({"name":name,"banner_type":category,"featured":featured,"source_article_id":str(article_id)})
+    # Combined official phase announcements regularly present a character
+    # immediately followed by its weapon. Only accept a complete, explicitly
+    # typed alternating sequence; grouped/partial notices are not pairing proof.
+    if (re.search(r"Version\s+\d+\.\d+\s+Featured Resonator/Weapon Convene",title,re.I)
+        and len(records)>=2 and len(records)%2==0
+        and len(records)==len(list(FEATURED.finditer(t)))
+        and len({(r["banner_type"],key(r["name"])) for r in records})==len(records)
+        and all(r["banner_type"]==("resonator" if i%2==0 else "weapon") for i,r in enumerate(records))):
+        for c,w in zip(records[::2],records[1::2]):
+            w.update(paired_resonator=c["featured"],paired_banner=c["name"],
+                     pair_method="official_alternating_notice")
     return records
 
 def current_identities(articles):
@@ -45,6 +56,9 @@ def current_identities(articles):
     entity=re.compile(r"5-Star (Resonator|Weapon):\s*([^()]{1,90}?)\s*\([^()]{1,100}\)",re.I)
     link=re.compile(r"Obtainable through the\s*\[([^\]]+)\]\s*((?:Featured|Collab) (?:Resonator|Weapon) Convene)",re.I)
     for a in articles:
+        # Include explicit present-version phase notices even if the separate
+        # history archive has not yet picked them up.
+        out.extend(identities(a["articleId"],a.get("articleTitle",""),a.get("articleContent","")))
         t=plain(a.get("articleContent",""))
         ms=list(entity.finditer(t))
         for i,m in enumerate(ms):
@@ -82,6 +96,6 @@ def archive_identities(xml,cutoff=None):
     # Keep evidence of identity ambiguity, but deduplicate identical pairs.
     seen=set();out=[]
     for r in result:
-        ident=(key(r["name"]),r["banner_type"],key(r["featured"]))
+        ident=(key(r["name"]),r["banner_type"],key(r["featured"]),r.get("paired_resonator"),r.get("paired_banner"))
         if ident not in seen:out.append(r);seen.add(ident)
     return out

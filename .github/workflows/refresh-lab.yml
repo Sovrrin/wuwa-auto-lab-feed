@@ -27,7 +27,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
           python -m pip install Pillow numpy
-      - name: Regression tests
+      - name: Regression tests (including automatic banner pairing)
         run: python -m unittest discover -v
       - name: Read official public sources
         run: python collect_trial.py --output candidate-diagnostics.json

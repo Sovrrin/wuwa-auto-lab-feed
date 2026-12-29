@@ -13,6 +13,31 @@ def canonical(kind,name):
     if kind=="activities" and s.startswith("endstate matrix cycle "):return "endstate matrix"
     return s
 
+def attach_pairs(rows,history):
+    """Pair a currently scheduled weapon only when the official ordered
+    phase-notice evidence is unique and both members share its current clock.
+    Never infer a pair merely from identical timing, nor reuse old dates."""
+    by_weapon=defaultdict(list)
+    for h in history:
+        if h.get("pair_method")=="official_alternating_notice" and h.get("paired_resonator") and h.get("paired_banner"):
+            by_weapon[key(h["name"])].append(h)
+    proposals=[]
+    for w in rows:
+        if w.get("banner_type")!="weapon":continue
+        evidence=by_weapon.get(key(w["name"]),[])
+        targets={(key(h["paired_banner"]),key(h["paired_resonator"])) for h in evidence}
+        if len(targets)!=1:continue
+        partner,character=next(iter(targets))
+        matches=[c for c in rows if c.get("banner_type")=="resonator" and key(c["name"])==partner
+                 and key(c.get("featured",""))==character and all(c.get(k)==w.get(k) for k in ("start","end","global_start"))]
+        if len(matches)==1:
+            proposals.append((matches[0],w,sorted({h["source_article_id"] for h in evidence})))
+    for c,w,ids in proposals:
+        if sum(x is c for x,_,_ in proposals)!=1:continue
+        pair={"character":c["featured"],"method":"official_alternating_notice","article_ids":ids}
+        c["pair"]=dict(pair,role="resonator",partner=w["name"])
+        w["pair"]=dict(pair,role="weapon",partner=c["name"])
+
 def schedule(text,images,secondary,history,rotation=()):
     groups=defaultdict(list)
     identities=defaultdict(list)
@@ -83,6 +108,7 @@ def schedule(text,images,secondary,history,rotation=()):
                 row["identity_sources"]=sorted({str(v.get("source_article_id") or v.get("source")) for v in ids})
             else:row["identity_unresolved"]=True
         result.append(row)
+    attach_pairs(result,history)
     result.extend(dict(r,publication_allowed=False) for r in rotation)
     result.sort(key=lambda r:(r.get("start") or r.get("start_day") or "",r["kind"],r["name"]))
     return {"publication_allowed":False,"completeness_proven":False,
