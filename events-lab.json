@@ -399,30 +399,65 @@
       "name": "Tower of Adversity: Hazard Revisited",
       "startDay": "2026-12-07",
       "endDay": "2027-01-04",
-      "reason": "Official calendar days only; exact reset clock not verified."
+      "reason": "Official calendar days only; exact reset clock not printed.",
+      "timing": {
+        "method": "recurring_reset_rule",
+        "startDate": "2026-12-07 04:00",
+        "endDate": "2027-01-04 04:00",
+        "endZone": "server",
+        "note": "Official calendar dates, 28-day cycle, and established 04:00 server reset rule. Future reset hours are inferred, not printed in the calendar."
+      }
     },
     {
       "name": "Whimpering Wastes",
       "startDay": "2026-12-21",
       "endDay": "2027-01-18",
-      "reason": "Official calendar days only; exact reset clock not verified."
+      "reason": "Official calendar days only; exact reset clock not printed.",
+      "timing": {
+        "method": "recurring_reset_rule",
+        "startDate": "2026-12-21 04:00",
+        "endDate": "2027-01-18 04:00",
+        "endZone": "server",
+        "note": "Official calendar dates, 28-day cycle, and established 04:00 server reset rule. Future reset hours are inferred, not printed in the calendar."
+      }
     },
     {
       "name": "Endstate Matrix",
       "startDate": "2026-12-29 04:00",
-      "reason": "before Version 4.1 maintenance"
+      "reason": "before Version 4.1 maintenance",
+      "timing": {
+        "method": "maintenance_estimate",
+        "startDate": "2026-12-29 04:00",
+        "endDate": "2027-02-02 04:00",
+        "endZone": "utc+8",
+        "note": "Estimated phase deadline from the observed 4.0 in-game America-server countdown; not an official maintenance announcement."
+      }
     },
     {
       "name": "Tower of Adversity: Hazard Revisited",
       "startDay": "2027-01-04",
       "endDay": "2027-02-01",
-      "reason": "Official calendar days only; exact reset clock not verified."
+      "reason": "Official calendar days only; exact reset clock not printed.",
+      "timing": {
+        "method": "recurring_reset_rule",
+        "startDate": "2027-01-04 04:00",
+        "endDate": "2027-02-01 04:00",
+        "endZone": "server",
+        "note": "Official calendar dates, 28-day cycle, and established 04:00 server reset rule. Future reset hours are inferred, not printed in the calendar."
+      }
     },
     {
       "name": "Whimpering Wastes",
       "startDay": "2027-01-18",
       "endDay": "2027-02-15",
-      "reason": "Official calendar days only; exact reset clock not verified."
+      "reason": "Official calendar days only; exact reset clock not printed.",
+      "timing": {
+        "method": "recurring_reset_rule",
+        "startDate": "2027-01-18 04:00",
+        "endDate": "2027-02-15 04:00",
+        "endZone": "server",
+        "note": "Official calendar dates, 28-day cycle, and established 04:00 server reset rule. Future reset hours are inferred, not printed in the calendar."
+      }
     }
   ],
   "tentativeCount": 0,

@@ -6,6 +6,7 @@ Never writes to a production path. Missing exact times stay unclocked.
 import argparse,hashlib,json,re
 from datetime import datetime,timezone
 from pathlib import Path
+from recurring_timing import timing_for
 
 PALETTE=("#B881D4","#EE9673","#69B8A4","#7B9CE6","#D3B765","#D58099","#91C4DE","#9EACC4")
 
@@ -68,11 +69,15 @@ def make_preview(report):
             start=datetime.strptime(r["start_day"],"%Y-%m-%d").date()
             end=datetime.strptime(r["end_day"],"%Y-%m-%d").date()
             if start>=end:raise ValueError("Invalid rotation range")
-            unclocked.append({"name":name,"startDay":str(start),"endDay":str(end),"reason":"Official calendar days only; exact reset clock not verified."})
+            entry={"name":name,"startDay":str(start),"endDay":str(end),"reason":"Official calendar days only; exact reset clock not printed."}
+            if timing:=timing_for(r,version,report.get("next_maintenance")):entry["timing"]=timing
+            unclocked.append(entry)
             continue
         if r.get("status")=="partial_time":
             minute(r["start"])
-            unclocked.append({"name":name,"startDate":r["start"],"reason":r.get("end_condition") or "No confirmed end time."})
+            entry={"name":name,"startDate":r["start"],"reason":r.get("end_condition") or "No confirmed end time."}
+            if timing:=timing_for(r,version,report.get("next_maintenance")):entry["timing"]=timing
+            unclocked.append(entry)
             continue
         s,e=minute(r["start"]),minute(r["end"])
         if not isinstance(r.get("global_start"),bool) or e<=s:raise ValueError("Invalid event range")

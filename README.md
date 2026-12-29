@@ -31,3 +31,12 @@ calendar omissions and explicitly timed official notices missing from the
 candidate block publication. These are fail-closed safeguards, not a proof
 that an OCR reader recognised every possible poster-only event; legitimate
 schedule corrections can require review rather than silent replacement.
+
+### Recurring timing evidence
+
+The original day-only or partial record remains in `unclocked` for compatibility with installed older lab clients. An optional `timing` object carries:
+- a 04:00 fixed-server-clock rule only for official calendar windows of exactly 28 days for Tower of Adversity and Whimpering Wastes;
+- a specifically labelled estimate for the observed 4.0 Endstate Matrix phase, with a deadline in UTC+8;
+- a confirmed maintenance start for the next explicitly named version, if a unique public maintenance notice provides it.
+
+The updated lab client displays these as countdowns with timing provenance. Unrecognized, invalid, missing or conflicting timing stays incomplete. Unknown future Endstate maintenance deadlines are not extrapolated. The source schedule still does not claim completeness. Old clients continue to display day-only bars or an incomplete end marker. The publication guard requires the next Endstate phase to be present on version rollover if previously tracked.

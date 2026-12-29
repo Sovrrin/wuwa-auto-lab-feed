@@ -32,6 +32,9 @@ def latest_end(e):
     # Allow the entire printed minute for this conservative protection.
     return utc_clock(e["endDate"],-5)+timedelta(minutes=1)
 
+def phase_rows(payload):
+    return [e for e in payload["unclocked"]+payload["raw"]["activities"] if e["name"]=="Endstate Matrix"]
+
 def text_coverage(report):
     """Every explicitly timed current official notice must survive export.
     This does not prove that OCR found every unannounced/image-only event."""
@@ -89,6 +92,19 @@ def decide(report,old):
     if any(r.get("reason") in ("multiple official clock ranges","partial official timing conflicts with exact record") for r in unresolved):
         raise ValueError("Conflicting official clocks; retain last valid lab feed")
     text_coverage(report)
+    # Treat Matrix as a recurring phase, not a generic partial marker.
+    # A successor must be present if the previous feed tracked the mode.
+    old_phases=phase_rows(old); new_phases=phase_rows(n)
+    if old_phases and not new_phases:raise ValueError("Endstate Matrix phase missing; preserve existing lab feed")
+    if n["version"]==old["version"]:
+        for prior in old_phases:
+            matches=[e for e in new_phases if e.get("startDate")==prior.get("startDate")]
+            if not matches:raise ValueError("Same-version Endstate Matrix phase disappeared")
+            if prior.get("timing",{}).get("method")=="official_maintenance_start" and not any(
+                e.get("timing",{}).get("method")=="official_maintenance_start" or "endDate" in e for e in matches):
+                raise ValueError("Confirmed maintenance timing lost")
+    elif old_phases and not any(e.get("startDate") not in {p.get("startDate") for p in old_phases} for e in new_phases):
+        raise ValueError("New Endstate Matrix phase not found")
     if version(n["version"])>version(old["version"]):
         rollover_guard(report,old,n)
     if n["version"]==old["version"]:

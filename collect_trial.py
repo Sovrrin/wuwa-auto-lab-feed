@@ -5,13 +5,14 @@ from pathlib import Path
 import tempfile
 from urllib.parse import urlparse
 from PIL import Image
-from preview import collect,read_url
+from preview import collect,read_url,BASE
 from audit import plain,MAINTENANCE,official_candidates,activity_candidates,key
 from image_download import Images
 from adaptive_ocr import catalogue,scan_image,extract
 from banner_history import archive_identities,current_identities
 from reconcile import schedule
 from rotation_calendar import calendar_days
+from recurring_timing import next_maintenance
 
 MAX_IMAGE_BYTES=32*1024*1024
 MAX_TOTAL_BYTES=120*1024*1024
@@ -94,9 +95,11 @@ def trial(feed,articles,fetch=read_url,scan=scan_image,archive=None,calendar=cal
             m["status"]="candidate extraction complete"
             m["candidate_count"]=len(found)
     combined=schedule(text,candidates,secondary,history,rotation)
+    maintenance=next_maintenance(combined["rows"],archive,
+        lambda id_:json.loads(fetch(BASE+"articles/"+id_+".json",accept="application/json")),plain)
     return {"version":version,"time_utc":datetime.now(timezone.utc).isoformat(),
             "status":"CANDIDATES_ONLY","publication_allowed":False,"planned_launch":launch,
-            "source_article_ids":[a["articleId"] for a in articles],"images":manifest,
+            "source_article_ids":[a["articleId"] for a in articles],"images":manifest,"next_maintenance":maintenance,
             "text_facts":text,
             "secondary_candidates":secondary,
             "rotation_days":rotation,
