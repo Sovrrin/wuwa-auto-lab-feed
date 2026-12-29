@@ -1,5 +1,5 @@
 """GitHub-runner dry run. Public official notices and images, no schedule publishing."""
-import argparse,json,re
+import argparse,json,re,subprocess
 from datetime import datetime,timezone
 from pathlib import Path
 import tempfile
@@ -13,6 +13,7 @@ from banner_history import archive_identities,current_identities
 from reconcile import schedule
 from rotation_calendar import calendar_days
 from recurring_timing import next_maintenance
+from ocr_cache import OcrCache
 
 MAX_IMAGE_BYTES=32*1024*1024
 MAX_TOTAL_BYTES=120*1024*1024
@@ -65,7 +66,7 @@ def validation_summary(text, images, secondary):
             "timed_text_titles_not_detected_in_posters":[{"kind":k,"name":n} for k,n in not_seen],
             "note":"Name comparisons are diagnostic only; repeated names can describe distinct rotations."}
 
-def trial(feed,articles,fetch=read_url,scan=scan_image,archive=None,calendar=calendar_days):
+def trial(feed,articles,fetch=read_url,scan=scan_image,archive=None,calendar=calendar_days,ocr_cache=None):
     version=feed["version"];launch=planned_launch(articles,version)
     text=official_candidates(articles,version);secondary=activity_candidates(feed)
     history=archive_identities(archive)+current_identities(articles)
@@ -87,7 +88,7 @@ def trial(feed,articles,fetch=read_url,scan=scan_image,archive=None,calendar=cal
                 rotation.extend(day_rows)
                 m["status"]="calibrated day-only rotation evidence" if day_rows else "landscape or short poster; adaptive tall-poster reader not applicable"
                 continue
-            lines=scan(path)
+            lines=ocr_cache.scan(data,path,scan) if ocr_cache is not None else scan(path)
             found=extract(lines,cat,version,launch)
             for c in found:
                 c.pop("ocr_title",None)
@@ -107,6 +108,7 @@ def trial(feed,articles,fetch=read_url,scan=scan_image,archive=None,calendar=cal
             "reconciled":combined,
             "validation":validation_summary(text,candidates,secondary),
             "image_candidates":candidates,
+            "ocr_cache":{"hits":ocr_cache.hits,"misses":ocr_cache.misses} if ocr_cache is not None else None,
             "limitations":["No completeness proof; image title/phase association may be ambiguous.",
                "Future landscape layouts use an unproven adaptive row detector; absence of date evidence blocks feed replacement. Exact rotation clocks and complete coverage remain unverified.",
                "No events.json output, repository writes, or widget modifications."]}
@@ -114,12 +116,17 @@ def trial(feed,articles,fetch=read_url,scan=scan_image,archive=None,calendar=cal
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--output",required=True,help="New diagnostic report file")
+    p.add_argument("--ocr-cache-dir",help="Optional raw OCR observation cache")
     args=p.parse_args()
     out=Path(args.output)
     if out.exists():raise FileExistsError(out)
     try:
         feed,articles,archive=collect(include_archive=True)
-        r=trial(feed,articles,archive=archive)
+        cache=None
+        if args.ocr_cache_dir:
+            try:cache=OcrCache(args.ocr_cache_dir)
+            except (OSError,subprocess.SubprocessError):print("Optional OCR cache unavailable; scanning normally.")
+        r=trial(feed,articles,archive=archive,ocr_cache=cache)
     except Exception as e:
         # Keep evidence of the failure in the runner artifact; never create a
         # replacement schedule. No credentials or response bodies are logged.
