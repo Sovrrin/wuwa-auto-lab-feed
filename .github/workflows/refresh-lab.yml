@@ -1,0 +1,68 @@
+name: Refresh experimental timeline feed
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 12 * * *'
+  push:
+    paths:
+      - '.github/workflows/refresh-lab.yml'
+permissions:
+  contents: read
+concurrency:
+  group: wuwa-auto-lab-feed
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install OCR dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr tesseract-ocr-eng
+          python -m pip install Pillow numpy
+      - name: Regression tests
+        run: python -m unittest discover -v
+      - name: Read official public sources
+        run: python collect_trial.py --output candidate-diagnostics.json
+      - name: Store diagnostic result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: candidate-diagnostics
+          path: candidate-diagnostics.json
+          retention-days: 7
+          if-no-files-found: warn
+  publish-lab-only:
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    if: github.ref == 'refs/heads/main' && github.repository == 'Sovrrin/wuwa-auto-lab-feed'
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: candidate-diagnostics
+      - name: Validate without overwriting existing lab data
+        run: python guard_publish.py --diagnostics candidate-diagnostics.json --existing events-lab.json --output events-lab.next.json
+      - name: Commit only the experimental JSON if different
+        run: |
+          if [ ! -f events-lab.next.json ]; then exit 0; fi
+          mv events-lab.next.json events-lab.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- events-lab.json
+          git diff --cached --quiet && exit 0
+          git commit -m 'Refresh experimental event data'
+          git push origin HEAD:main
