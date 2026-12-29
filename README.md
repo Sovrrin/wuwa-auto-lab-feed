@@ -19,3 +19,15 @@ lanes without modifying existing event names or dates. Older widgets ignore
 the metadata; newer ones can use it to add the character label. Unpaired
 weapons remain present as ordinary weapon banners. This method does not claim
 all possible pairings are known, and never reuses historical timings.
+
+### Version rollover safeguards
+
+A version transition now checks the planned official maintenance end (UTC+8)
+and will not publish a future version prematurely. Still-active timed entries
+and printed recurring cycle windows must survive the transition (a date-only
+cycle can be upgraded to an equivalent timed entry). Old events already expired
+before the new launch are not accepted as new-version entries. Same-version
+calendar omissions and explicitly timed official notices missing from the
+candidate block publication. These are fail-closed safeguards, not a proof
+that an OCR reader recognised every possible poster-only event; legitimate
+schedule corrections can require review rather than silent replacement.
